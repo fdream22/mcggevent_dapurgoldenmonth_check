@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Dapur Golden Month</title>
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* CSS Variables */
+:root {
+  --bg-gradient-start: #0f172a;
+  --bg-gradient-end: #1e293b;
+  --primary-color: #10b981;
+  --primary-hover: #059669;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-bg-hover: rgba(255, 255, 255, 0.1);
+  --highlight-bg: rgba(16, 185, 129, 0.2);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --danger-color: #ef4444;
+  --danger-hover: #dc2626;
+  --border-radius-lg: 24px;
+  --border-radius-md: 16px;
+  --border-radius-sm: 12px;
+  --font-family: 'Poppins', sans-serif;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 8px 0;
+  position: relative;
+}
+
+/* User info di header (desktop) */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.08);
+  padding: 8px 20px;
+  border-radius: 40px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: var(--shadow-sm);
+}
+
+.user-info i {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+.username-display {
+  font-weight: 600;
+  color: var(--primary-color);
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  font-weight: 700;
+  flex: 1;
+  margin: 0 16px;
+  background: linear-gradient(135deg, #fff, var(--primary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+/* Hamburger Menu */
+.hamburger-menu {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.hamburger-menu:hover {
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.05);
+}
+
+.hamburger-menu i {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+/* Sidebar Menu untuk Mobile */
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 85%;
+  max-width: 350px;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 1002;
+  transition: left 0.3s ease;
+  padding: 80px 20px 30px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  box-shadow: var(--shadow-md);
+}
+
+.mobile-sidebar.open {
+  left: 0;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1001;
+  display: none;
+}
+
+.sidebar-overlay.open {
+  display: block;
+}
+
+.sidebar-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-close:hover {
+  background: rgba(255,255,255,0.2);
+  transform: rotate(90deg);
+}
+
+.sidebar-close i {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+/* Sidebar Title (sama dengan main) */
+.sidebar-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #fff, var(--primary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.sidebar-search {
+  margin-bottom: 25px;
+}
+
+.sidebar-search .search-wrapper {
+  position: relative;
+}
+
+.sidebar-search .search-wrapper i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+}
+
+.sidebar-search #sidebarSearchInput {
+  width: 100%;
+  padding: 12px 20px 12px 48px;
+  border: none;
+  border-radius: 40px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-search #sidebarSearchInput:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background: rgba(255,255,255,0.12);
+}
+
+/* Sidebar User Info */
+.sidebar-user-info {
+  background: rgba(255,255,255,0.05);
+  border-radius: var(--border-radius-md);
+  padding: 20px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 20px;
+}
+
+.sidebar-user-info i {
+  font-size: 3rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.sidebar-user-info .sidebar-username {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+.sidebar-user-info .sidebar-status {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+}
+
+.sidebar-user-info .sidebar-progress {
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.sidebar-user-info .sidebar-progress i {
+  font-size: 1rem;
+  margin-right: 5px;
+}
+
+/* Sidebar Logout Button */
+.sidebar-logout {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 40px;
+  background: var(--danger-color);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sidebar-logout:hover {
+  background: var(--danger-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Search utama (desktop) */
+.search-container {
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-wrapper i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 14px 20px 14px 48px;
+  border: none;
+  border-radius: 40px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+#searchInput::placeholder {
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+#searchInput:focus {
+  outline: none;
+  background: rgba(255,255,255,0.12);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+/* Card Utama */
+.main-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(15px);
+  border-radius: var(--border-radius-lg);
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: var(--shadow-md);
+}
+
+/* Kategori */
+.category {
+  margin-bottom: 32px;
+}
+
+.category:last-child {
+  margin-bottom: 0;
+}
+
+.category h3 {
+  margin: 0 0 20px 0;
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(16, 185, 129, 0.3);
+  padding-bottom: 8px;
+  display: inline-block;
+}
+
+.category h3 i {
+  color: var(--primary-color);
+  margin-right: 8px;
+  font-size: 1.3rem;
+}
+
+/* Card Resep */
+.combo {
+  background: rgba(255,255,255,0.03);
+  padding: 14px 12px;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  display: block;
+  height: 100%;
+  border: 1px solid rgba(255,255,255,0.05);
+  backdrop-filter: blur(5px);
+  color: var(--text-secondary);
+}
+
+.combo:hover {
+  background: var(--card-bg-hover);
+  border-color: rgba(16, 185, 129, 0.3);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+}
+
+.combo.highlight {
+  background: var(--highlight-bg);
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+}
+
+.combo input {
+  margin-right: 10px;
+  accent-color: var(--primary-color);
+  vertical-align: middle;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  transition: all 0.2s ease;
+}
+
+.combo input:checked {
+  transform: scale(1.1);
+}
+
+/* Result items */
+.result {
+  margin-top: 28px;
+}
+
+.result-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.result-title i {
+  color: var(--primary-color);
+}
+
+.result-item {
+  background: rgba(0,0,0,0.3);
+  padding: 14px 18px;
+  border-radius: var(--border-radius-md);
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+  backdrop-filter: blur(5px);
+  transition: all 0.2s ease;
+}
+
+.result-item:hover {
+  background: rgba(0,0,0,0.4);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.time {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.05);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Remaining info */
+.remaining {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  background: rgba(0, 0, 0, 0.4);
+  padding: 16px 24px;
+  border-radius: 40px;
+  backdrop-filter: blur(10px);
+  margin-top: 28px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: var(--shadow-sm);
+  letter-spacing: 0.5px;
+}
+
+.remaining i {
+  margin-right: 8px;
+  color: var(--primary-color);
+}
+
+/* Login Overlay */
+#loginOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(15px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.login-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  padding: 40px 32px;
+  border-radius: var(--border-radius-lg);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: var(--shadow-md);
+}
+
+.login-card h2 {
+  margin-bottom: 28px;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.5px;
+}
+
+.login-card h2 i {
+  color: var(--primary-color);
+  margin-right: 8px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 40px;
+  border: none;
+  margin: 8px 0;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background: rgba(255,255,255,0.12);
+}
+
+.login-card input::placeholder {
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 40px;
+  background: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.login-card button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.switch {
+  font-size: 0.9rem;
+  margin-top: 20px;
+  cursor: pointer;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.switch:hover {
+  text-decoration: underline;
+  transform: translateY(-1px);
+}
+
+#loginError {
+  color: var(--danger-color);
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+/* Popup Congratulations */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 16px;
+}
+
+.popup-card {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 40px 32px;
+  border-radius: var(--border-radius-lg);
+  text-align: center;
+  max-width: 450px;
+  width: 100%;
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  animation: popupIn 0.5s ease;
+}
+
+@keyframes popupIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.popup-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.popup-card h3 {
+  color: var(--primary-color);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.popup-card p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 28px;
+}
+
+.popup-card button {
+  padding: 12px 40px;
+  border: none;
+  border-radius: 40px;
+  background: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.popup-card button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .spacer {
+    display: none;
+  }
+  
+  .header {
+    justify-content: flex-end;
+    padding-left: 60px;
+  }
+  
+  /* Sembunyikan title di header saat mobile */
+  .title {
+    display: none;
+  }
+  
+  .user-info {
+    margin-top: 8px;
+  }
+  
+  .main-card {
+    padding: 20px;
+  }
+  
+  .category h3 {
+    font-size: 1.2rem;
+  }
+  
+  .combo {
+    font-size: 0.85rem;
+    padding: 12px 10px;
+  }
+  
+  /* Tampilkan hamburger di mobile */
+  .hamburger-menu {
+    display: flex;
+  }
+  
+  /* Sembunyikan search desktop di mobile */
+  .search-container {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .remaining {
+    font-size: 1rem;
+    padding: 12px 16px;
+  }
+  
+  .result-item {
+    font-size: 0.85rem;
+    padding: 12px;
+  }
+  
+  .time {
+    font-size: 0.75rem;
+  }
+}
+
+/* Spacer */
+.spacer {
+  width: 120px;
+}
+
+@media (max-width: 768px) {
+  .spacer {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Hamburger Menu Button -->
+<div class="hamburger-menu" id="hamburgerBtn">
+  <i class="fas fa-bars"></i>
+</div>
+
+<!-- Mobile Sidebar -->
+<div class="mobile-sidebar" id="mobileSidebar">
+  <div class="sidebar-close" id="sidebarClose">
+    <i class="fas fa-times"></i>
+  </div>
+  
+  <!-- Sidebar Title (sama dengan main) -->
+  <div class="sidebar-title">
+    <i class="fas fa-utensils me-2"></i>30 Kombinasi Dapur Golden Month MCGG
+  </div>
+  
+  <!-- Sidebar Search -->
+  <div class="sidebar-search">
+    <div class="search-wrapper">
+      <i class="fas fa-search"></i>
+      <input type="text" id="sidebarSearchInput" placeholder="Cari resep...">
+    </div>
+  </div>
+  
+  <!-- Sidebar User Info -->
+  <div class="sidebar-user-info">
+    <i class="fas fa-user-circle"></i>
+    <div class="sidebar-username" id="sidebarUsername">Guest</div>
+    <div class="sidebar-status" id="sidebarStatus">Belum login</div>
+    <div class="sidebar-progress" id="sidebarProgress">
+      <i class="fas fa-clock"></i>
+      <span>0/30 resep</span>
+    </div>
+  </div>
+  
+  <!-- Sidebar Logout Button (hanya muncul jika login) -->
+  <button class="sidebar-logout" id="sidebarLogoutBtn" style="display: none;" onclick="logout()">
+    <i class="fas fa-sign-out-alt"></i> Logout
+  </button>
+</div>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Login Overlay -->
+<div id="loginOverlay">
+  <div class="login-card">
+    <h2 id="formTitle"><i class="fas fa-sign-in-alt"></i> Login</h2>
+    <input type="text" id="usernameInput" placeholder="Username">
+    <input type="password" id="passwordInput" placeholder="Password">
+    <button onclick="handleAuth()"><i class="fas fa-sign-in-alt me-2"></i>Masuk</button>
+    <p id="loginError"></p>
+    <div class="switch" onclick="toggleMode()">Belum punya akun? Daftar</div>
+  </div>
+</div>
+
+<!-- Popup Congratulations -->
+<div id="congratsPopup" class="popup-overlay">
+  <div class="popup-card">
+    <div class="popup-icon">🎊🥂🥳</div>
+    <h3>Selamat!</h3>
+    <p>Kamu telah menyelesaikan semua resep event MCGG! Terima kasih atas partisipasinya ✨</p>
+    <button onclick="closePopup()"><i class="fas fa-check-circle me-2"></i>Terima Kasih</button>
+  </div>
+</div>
+
+<!-- Main Container -->
+<div class="container py-4">
+  <!-- Header dengan username (title disembunyikan di mobile) -->
+  <div class="header">
+    <div class="user-info" id="userInfo" style="display:none;">
+      <i class="fas fa-user-circle"></i>
+      <span class="username-display" id="usernameDisplay"></span>
+    </div>
+    <div class="title"><i class="fas fa-utensils me-2"></i>30 Resep Ramadan MCGG</div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- Kolom Pencarian Desktop -->
+  <div class="search-container">
+    <div class="search-wrapper">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Cari resep...">
+    </div>
+  </div>
+
+  <!-- Card Utama -->
+  <div class="main-card">
+    <div id="checkboxContainer"></div>
+  </div>
+
+  <!-- Hasil Checklist -->
+  <div class="result" id="result">
+    <div class="result-title">
+      <i class="fas fa-check-circle"></i>
+      <span>Resep yang sudah dikerjakan</span>
+    </div>
+  </div>
+
+  <!-- Info sisa resep -->
+  <div class="remaining" id="remainingInfo">
+    <i class="fas fa-clock"></i>
+    <span>Memuat...</span>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { getDatabase, ref, set, remove, onValue, get, serverTimestamp, off } 
+from "https://www.gstatic.com/firebasejs/12.9.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAW7kyLMxVtzlVWwcHTXlT9clQhNo_CtvA",
+  authDomain: "mcgg-event.firebaseapp.com",
+  databaseURL: "https://mcgg-event-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "mcgg-event",
+  storageBucket: "mcgg-event.firebasestorage.app",
+  messagingSenderId: "676142325904",
+  appId: "1:676142325904:web:50b6d5f4278d3f5aa7b815",
+  measurementId: "G-C3T8W5LQFH"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// Elemen DOM
+const usernameInput = document.getElementById('usernameInput');
+const passwordInput = document.getElementById('passwordInput');
+const loginError = document.getElementById('loginError');
+const loginOverlay = document.getElementById('loginOverlay');
+const container = document.getElementById('checkboxContainer');
+const result = document.getElementById('result');
+const userInfo = document.getElementById('userInfo');
+const usernameDisplay = document.getElementById('usernameDisplay');
+const remainingInfo = document.getElementById('remainingInfo');
+const searchInput = document.getElementById('searchInput');
+const sidebarSearchInput = document.getElementById('sidebarSearchInput');
+const congratsPopup = document.getElementById('congratsPopup');
+const desktopLogoutBtn = document.getElementById('desktopLogoutBtn');
+
+// Sidebar elements
+const sidebarUsername = document.getElementById('sidebarUsername');
+const sidebarStatus = document.getElementById('sidebarStatus');
+const sidebarProgress = document.getElementById('sidebarProgress');
+const sidebarLogoutBtn = document.getElementById('sidebarLogoutBtn');
+
+// Hamburger elements
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileSidebar = document.getElementById('mobileSidebar');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+const sidebarClose = document.getElementById('sidebarClose');
+
+let currentUser = localStorage.getItem("username");
+let isLoginMode = true;
+let userListener = null;
+let allResepData = null;
+let popupShown = false;
+
+/* DAFTAR 30 KOMBINASI RESEP */
+const kombinasi = [
+  "Nasi + Daging + Rempah → Nasi Kebuli / Biryani",
+  "Nasi + Daging + Yogurt → Nasi Daging Saus Yogurt",
+  "Nasi + Daging + Kacang Arab → Nasi Daging Kacang Arab",
+  "Nasi + Yogurt + Rempah → Nasi Laban (Rice Yogurt)",
+  "Nasi + Kacang Arab + Rempah → Chickpea Spiced Rice",
+  "Nasi + Kurma + Rempah → Nasi Kurma Timur Tengah",
+  "Nasi + Kurma + Yogurt → Nasi Manis Kurma",
+  "Nasi + Kacang Arab + Yogurt → Nasi Chickpea Creamy",
+  "Roti Pipih + Daging + Rempah → Kebab / Shawarma",
+  "Roti Pipih + Daging + Yogurt → Shawarma Saus Yogurt",
+  "Roti Pipih + Daging + Kurma → Roti Daging Manis",
+  "Roti Pipih + Kacang Arab + Rempah → Falafel Wrap",
+  "Roti Pipih + Kacang Arab + Yogurt → Falafel Yogurt Wrap",
+  "Roti Pipih + Kurma + Yogurt → Roti Kurma Cream",
+  "Roti Pipih + Kurma + Rempah → Roti Kurma Panggang",
+  "Roti Pipih + Yogurt + Rempah → Flatbread Yogurt Dip",
+  "Daging + Yogurt + Rempah → Kofta Yogurt",
+  "Daging + Kurma + Rempah → Daging Kurma Arab",
+  "Daging + Kacang Arab + Rempah → Stew Daging Chickpea",
+  "Daging + Yogurt + Kacang Arab → Daging Creamy Chickpea",
+  "Kacang Arab + Yogurt + Rempah → Hummus",
+  "Kacang Arab + Kurma + Rempah → Hummus Kurma",
+  "Kacang Arab + Yogurt + Kurma → Chickpea Dessert Cream",
+  "Yogurt + Rempah + Kurma → Saus Kurma Yogurt",
+  "Yogurt + Rempah + Roti Pipih → Yogurt Dip Platter",
+  "Kurma + Yogurt + Roti Pipih → Dessert Plate Kurma",
+  "Kurma + Yogurt + Rempah → Lassi Kurma",
+  "Kurma + Kacang Arab + Yogurt → Puding Kurma",
+  "Kurma + Kacang Arab + Rempah → Manisan Kurma Arab",
+  "Yogurt + Kurma + Nasi → Bubur Kurma Susu"
+];
+
+// Kategori berdasarkan indeks
+const categories = [
+  { name: "Menu Nasi", icon: "fa-bowl-food", start: 0, end: 8 },
+  { name: "Menu Roti", icon: "fa-bread-slice", start: 8, end: 16 },
+  { name: "Menu Daging", icon: "fa-drumstick-bite", start: 16, end: 20 },
+  { name: "Menu Saus / Sup", icon: "fa-utensils", start: 20, end: 25 },
+  { name: "Dessert & Minuman", icon: "fa-cake-candles", start: 25, end: 30 }
+];
+
+// Fungsi untuk membuat checkbox
+function createCheckbox(index, combo) {
+  const label = document.createElement("label");
+  label.className = "combo";
+  label.htmlFor = `chk_${index}`;
+  label.innerHTML = `<input type="checkbox" id="chk_${index}" value="${index}"> ${combo}`;
+  const checkbox = label.querySelector("input");
+  
+  checkbox.addEventListener("change", async (e) => {
+    e.stopPropagation();
+    if (!currentUser) {
+      e.preventDefault();
+      alert("Silakan login terlebih dahulu");
+      checkbox.checked = false;
+      return;
+    }
+    
+    const isChecked = e.target.checked;
+    const itemRef = ref(db, `resep30/${currentUser}/${index}`);
+    
+    try {
+      if (isChecked) {
+        await set(itemRef, { 
+          checked: true, 
+          time: serverTimestamp(),
+          combo: combo
+        });
+      } else {
+        await remove(itemRef);
+      }
+    } catch (error) {
+      console.error("Gagal mengubah data:", error);
+      alert("Terjadi kesalahan, coba lagi.");
+      checkbox.checked = !isChecked;
+    }
+  });
+  
+  return label;
+}
+
+// Render kategori ke container
+function renderCategories() {
+  container.innerHTML = "";
+  
+  categories.forEach(cat => {
+    const catDiv = document.createElement("div");
+    catDiv.className = "category";
+    
+    const title = document.createElement("h3");
+    title.innerHTML = `<i class="fas ${cat.icon}"></i> ${cat.name}`;
+    catDiv.appendChild(title);
+    
+    const rowDiv = document.createElement("div");
+    rowDiv.className = "row g-3";
+    
+    for (let i = cat.start; i < cat.end; i++) {
+      const combo = kombinasi[i];
+      const checkboxLabel = createCheckbox(i, combo);
+      
+      const colDiv = document.createElement("div");
+      colDiv.className = "col-6 col-md-4 col-lg-3";
+      colDiv.appendChild(checkboxLabel);
+      
+      rowDiv.appendChild(colDiv);
+    }
+    
+    catDiv.appendChild(rowDiv);
+    container.appendChild(catDiv);
+  });
+}
+
+renderCategories();
+
+// Update sidebar info
+function updateSidebarInfo() {
+  if (currentUser) {
+    sidebarUsername.textContent = currentUser;
+    sidebarStatus.textContent = "Sedang mengerjakan";
+    sidebarLogoutBtn.style.display = "flex";
+    
+    const userData = allResepData?.[currentUser];
+    const count = userData ? Object.keys(userData).length : 0;
+    sidebarProgress.innerHTML = `<i class="fas fa-${count === 30 ? 'trophy' : 'clock'}"></i> <span>${count}/30 resep</span>`;
+  } else {
+    sidebarUsername.textContent = "Guest";
+    sidebarStatus.textContent = "Belum login";
+    sidebarLogoutBtn.style.display = "none";
+    sidebarProgress.innerHTML = '<i class="fas fa-clock"></i> <span>0/30 resep</span>';
+  }
+}
+
+// Load data user
+function loadUserData() {
+  if (userListener) off(userListener);
+  userListener = ref(db, "resep30/" + currentUser);
+  onValue(userListener, (snapshot) => {
+    const data = snapshot.val() || {};
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      const index = cb.value;
+      const isChecked = data[index]?.checked || false;
+      if (cb.checked !== isChecked) {
+        cb.checked = isChecked;
+      }
+    });
+  });
+}
+
+// Tampilkan hasil checklist
+function renderUserResult() {
+  result.innerHTML = `
+    <div class="result-title">
+      <i class="fas fa-check-circle"></i>
+      <span>Resep yang sudah dikerjakan</span>
+    </div>
+  `;
+  
+  if (!remainingInfo) return;
+
+  if (!allResepData || !currentUser) {
+    remainingInfo.innerHTML = '<i class="fas fa-clock"></i> Silakan login untuk melihat progres';
+    updateSidebarInfo();
+    return;
+  }
+
+  const userData = allResepData[currentUser];
+  if (!userData) {
+    remainingInfo.innerHTML = '<i class="fas fa-list"></i> Tersisa 30 resep dari 30';
+    updateSidebarInfo();
+    return;
+  }
+
+  let items = [];
+  Object.entries(userData).forEach(([index, value]) => {
+    if (value && value.time) {
+      const combo = value.combo || kombinasi[parseInt(index)];
+      items.push({ combo, time: value.time });
+    }
+  });
+  items.sort((a, b) => b.time - a.time);
+
+  items.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "result-item";
+    const jam = new Date(item.time).toLocaleString("id-ID", {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    div.innerHTML = `
+      <span><i class="fas fa-check-circle me-2" style="color: var(--primary-color);"></i>${item.combo}</span>
+      <span class="time"><i class="far fa-clock me-1"></i>${jam}</span>
+    `;
+    result.appendChild(div);
+  });
+
+  const tersisa = 30 - items.length;
+  remainingInfo.innerHTML = `<i class="fas fa-${tersisa === 0 ? 'trophy' : 'clock'}"></i> Tersisa ${tersisa} resep dari 30`;
+  
+  // Update sidebar info
+  updateSidebarInfo();
+  
+  if (tersisa === 0 && !popupShown && currentUser) {
+    showCongratsPopup();
+    popupShown = true;
+  } else if (tersisa > 0) {
+    popupShown = false;
+  }
+}
+
+// Listener global data
+onValue(ref(db, "resep30"), (snapshot) => {
+  allResepData = snapshot.val();
+  renderUserResult();
+});
+
+/* FUNGSI PENCARIAN - HANYA HIGHLIGHT */
+function filterCards(keyword) {
+  const cards = document.querySelectorAll('#checkboxContainer .combo');
+  
+  cards.forEach(card => {
+    if (keyword === '') {
+      card.classList.remove('highlight');
+    } else {
+      const text = card.textContent.toLowerCase();
+      if (text.includes(keyword)) {
+        card.classList.add('highlight');
+      } else {
+        card.classList.remove('highlight');
+      }
+    }
+  });
+}
+
+// Search desktop
+searchInput.addEventListener('input', (e) => {
+  filterCards(e.target.value.trim().toLowerCase());
+});
+
+// Search sidebar
+sidebarSearchInput.addEventListener('input', (e) => {
+  filterCards(e.target.value.trim().toLowerCase());
+});
+
+/* HAMBURGER MENU */
+function openSidebar() {
+  mobileSidebar.classList.add('open');
+  sidebarOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSidebar() {
+  mobileSidebar.classList.remove('open');
+  sidebarOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+hamburgerBtn.addEventListener('click', openSidebar);
+sidebarClose.addEventListener('click', closeSidebar);
+sidebarOverlay.addEventListener('click', closeSidebar);
+
+/* POPUP FUNCTIONS */
+window.showCongratsPopup = function() {
+  congratsPopup.style.display = 'flex';
+}
+
+window.closePopup = function() {
+  congratsPopup.style.display = 'none';
+}
+
+congratsPopup.addEventListener('click', function(e) {
+  if (e.target === congratsPopup) {
+    closePopup();
+  }
+});
+
+/* AUTH */
+window.toggleMode = function () {
+  isLoginMode = !isLoginMode;
+  document.getElementById("formTitle").innerHTML = isLoginMode ? 
+    '<i class="fas fa-sign-in-alt"></i> Login' : '<i class="fas fa-user-plus"></i> Daftar';
+  document.querySelector("#loginOverlay button").innerHTML = isLoginMode ? 
+    '<i class="fas fa-sign-in-alt me-2"></i>Masuk' : '<i class="fas fa-user-plus me-2"></i>Daftar';
+  document.querySelector(".switch").innerText = isLoginMode ?
+    "Belum punya akun? Daftar" : "Sudah punya akun? Login";
+  loginError.innerText = "";
+};
+
+window.handleAuth = async function () {
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value.trim();
+
+  if (!username || !password) {
+    loginError.innerText = "Isi semua field!";
+    return;
+  }
+
+  const userRef = ref(db, "users/" + username);
+  const snap = await get(userRef);
+
+  if (isLoginMode) {
+    if (!snap.exists()) {
+      loginError.innerText = "User tidak ditemukan!";
+      return;
+    }
+    if (snap.val().password !== password) {
+      loginError.innerText = "Password salah!";
+      return;
+    }
+    loginSuccess(username);
+  } else {
+    if (snap.exists()) {
+      loginError.innerText = "Username sudah dipakai!";
+      return;
+    }
+    await set(userRef, { password });
+    loginSuccess(username);
+  }
+};
+
+function loginSuccess(username) {
+  currentUser = username;
+  localStorage.setItem("username", username);
+  loginOverlay.style.display = "none";
+  userInfo.style.display = "flex";
+  usernameDisplay.innerText = username;
+  loadUserData();
+  renderUserResult();
+  popupShown = false;
+  updateSidebarInfo();
+}
+
+window.logout = function () {
+  localStorage.removeItem("username");
+  location.reload();
+};
+
+window.addEventListener("load", () => {
+  if (currentUser) {
+    loginOverlay.style.display = "none";
+    userInfo.style.display = "flex";
+    usernameDisplay.innerText = currentUser;
+    loadUserData();
+  }
+  updateSidebarInfo();
+});
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
